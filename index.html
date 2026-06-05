@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krasunity — Университеты Краснодарского края</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f5f7fa;
+            color: #1a1a2e;
+        }
+
+        /* НАВИГАЦИЯ */
+        nav {
+            background: #ffffff;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a56db;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #f97316;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #1a56db;
+        }
+
+        /* HERO СЕКЦИЯ */
+        .hero {
+            background: linear-gradient(135deg, #1a56db 0%, #1e40af 50%, #1d4ed8 100%);
+            color: white;
+            padding: 100px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .hero h1 span {
+            color: #fbbf24;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.85;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #f97316;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #ea580c;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(249,115,22,0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.4);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* СТАТИСТИКА */
+        .stats {
+            background: white;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: #1a56db;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        /* ПОИСК И ФИЛЬТРЫ */
+        .search-section {
+            padding: 50px 40px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .search-section h2 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            color: #1a1a2e;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            transition: border 0.3s;
+            min-width: 250px;
+        }
+
+        .search-input:focus {
+            border-color: #1a56db;
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 50px;
+            background: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: #1a56db;
+            background: #1a56db;
+            color: white;
+        }
+
+        /* КАТАЛОГ */
+        .catalog {
+            padding: 0 40px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .universities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        /* КАРТОЧКА */
+        .uni-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .uni-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(26,86,219,0.15);
+            border-color: #1a56db;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        .card-city {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #eff6ff;
+            color: #1a56db;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            background: #f3f4f6;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #4b5563;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .card-budget {
+            font-size: 13px;
+            color: #059669;
+            font-weight: 600;
+        }
+
+        .card-btn {
+            background: #1a56db;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .card-btn:hover {
+            background: #1e40af;
+        }
+
+        /* МОДАЛЬНОЕ ОКНО */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 200;
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 20px;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 24px;
+            max-width: 700px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 30px;
+            background: linear-gradient(135deg, #1a56db, #1e40af);
+            color: white;
+            position: relative;
+        }
+
+        .modal-emoji {
+            font-size: 50px;
+            margin-bottom: 12px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .modal-city {
+            opacity: 0.8;
+            font-size: 15px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-desc {
+            font-size: 15px;
+            color: #4b5563;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .info-item {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 12px;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .info-value.green { color: #059669; }
+        .info-value.blue { color: #1a56db; }
+
+        .modal-directions h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .directions-list {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .direction-tag {
+            background: #eff6ff;
+            color: #1a56db;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .modal-contacts {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .modal-contacts h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #4b5563;
+            margin-bottom: 8px;
+        }
+
+        .modal-link {
+            display: block;
+            text-align: center;
+            background: #1a56db;
+            color: white;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .modal-link:hover {
+            background: #1e40af;
+        }
+
+        /* О ПРОЕКТЕ */
+        .about-section {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .about-section h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .about-section p {
+            font-size: 16px;
+            opacity: 0.75;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* ФУТЕР */
+        footer {
+            background: #111827;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1a56db;
+            margin-bottom: 12px;
+        }
+
+        .footer-logo span {
+            color: #f97316;
+        }
+
+        footer p {
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        /* НЕТ РЕЗУЛЬТАТОВ */
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            color: #9ca3af;
+            display: none;
+        }
+
+        .no-results h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        /* АДАПТИВ */
+        @media (max-width: 768px) {
+            nav {
+                padding: 14px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .stats {
+                gap: 30px;
+                padding: 30px 20px;
+            }
+
+            .search-section,
+            .catalog {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .universities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-overlay {
+                padding: 20px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- НАВИГАЦИЯ -->
+<nav>
+    <div class="logo">Kras<span>unity</span></div>
+    <ul class="nav-links">
+        <li><a href="#catalog">Университеты</a></li>
+        <li><a href="#about">О проекте</a></li>
+        <li><a href="#footer">Контакты</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-badge">🎓 Краснодарский край</div>
+    <h1>Найди свой <span>университет</span><br>в Краснодарском крае</h1>
+    <p>Все университеты Краснодарского края в одном месте. Сравнивай, изучай и выбирай лучшее место для своего будущего.</p>
+    <div class="hero-buttons">
+        <a href="#catalog" class="btn-primary">Смотреть университеты</a>
+        <a href="#about" class="btn-secondary">О проекте</a>
+    </div>
+</section>
+
+<!-- СТАТИСТИКА -->
+<div class="stats">
+    <div class="stat-item">
+        <div class="stat-number">8</div>
+        <div class="stat-label">Университетов</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Городов</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">200+</div>
+        <div class="stat-label">Направлений</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">50 000+</div>
+        <div class="stat-label">Студентов</div>
+    </div>
+</div>
+
+<!-- ПОИСК -->
+<section class="search-section" id="catalog">
+    <h2>Все университеты</h2>
+    <div class="search-box">
+        <input
+            type="text"
+            class="search-input"
+            placeholder="🔍 Найти университет..."
+            id="searchInput"
+            oninput="filterUniversities()"
+        >
+    </div>
+    <div class="filters">
+        <button class="filter-btn active" onclick="setFilter('all', this)">Все города</button>
+        <button class="filter-btn" onclick="setFilter('Краснодар', this)">Краснодар</button>
+        <button class="filter-btn" onclick="setFilter('Сочи', this)">Сочи</button>
+        <button class="filter-btn" onclick="setFilter('Армавир', this)">Армавир</button>
+        <button class="filter-btn" onclick="setFilter('Новороссийск', this)">Новороссийск</button>
+    </div>
+</section>
+
+<!-- КАТАЛОГ -->
+<section class="catalog">
+    <div class="universities-grid" id="universitiesGrid"></div>
+    <div class="no-results" id="noResults">
+        <h3>😔 Ничего не найдено</h3>
+        <p>Попробуй изменить запрос или фильтр</p>
+    </div>
+</section>
+
+<!-- О ПРОЕКТЕ -->
+<section class="about-section" id="about">
+    <h2>О проекте Krasunity</h2>
+    <p>
+        Krasunity — это удобный сервис для студентов и абитуриентов Краснодарского края.
+        Мы собрали всю важную информацию о вузах в одном месте, чтобы помочь тебе
+        сделать правильный выбор и найти университет своей мечты.
+    </p>
+</section>
+
+<!-- ФУТЕР -->
+<footer id="footer">
+    <div class="footer-logo">Kras<span>unity</span></div>
+    <p>© 2024 Krasunity — Университеты Краснодарского края</p>
+    <p style="margin-top: 8px;">Сделано для студентов с ❤️</p>
+</footer>
+
+<!-- МОДАЛЬНОЕ ОКНО -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="modal">
+        <div class="modal-header">
+            <button class="modal-close" onclick="closeModalBtn()">✕</button>
+            <div class="modal-emoji" id="modalEmoji"></div>
+            <div class="modal-title" id="modalTitle"></div>
+            <div class="modal-city" id="modalCity"></div>
+        </div>
+        <div class="modal-body">
+            <p class="modal-desc" id="modalDesc"></p>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Проходной балл</div>
+                    <div class="info-value blue" id="modalScore"></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Стоимость обучения</div>
+                    <div class="info-value" id="modalPrice"></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Бюджетные места</div>
+                    <div class="info-value green" id="modalBudget"></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Общежитие</div>
+                    <div class="info-value" id="modalDorm"></div>
+                </div>
+            </div>
+            <div class="modal-directions">
+                <h3>Направления подготовки</h3>
+                <div class="directions-list" id="modalDirections"></div>
+            </div>
+            <div class="modal-contacts">
+                <h3>Контакты</h3>
+                <div class="contact-row">📍 <span id="modalAddress"></span></div>
+                <div class="contact-row">📞 <span id="modalPhone"></span></div>
+            </div>
+            <a href="#" class="modal-link" id="modalSiteLink" target="_blank">
+                🌐 Перейти на официальный сайт
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ДАННЫЕ УНИВЕРСИТЕТОВ
+    const universities = [
+        {
+            id: 1,
+            emoji: "🏛️",
+            name: "Кубанский государственный университет",
+            shortName: "КубГУ",
+            city: "Краснодар",
+            desc: "Один из ведущих классических университетов Юга России. Основан в 1920 году. Предлагает широкий спектр специальностей в области гуманитарных, естественных и точных наук.",
+            score: "от 150 баллов",
+            price: "от 120 000 ₽/год",
+            budget: "Есть",
+            dorm: "Есть",
+            directions: ["Юриспруденция", "Экономика", "Психология", "История", "Математика", "Физика", "Биология", "Журналистика"],
+            address: "г. Краснодар, ул. Ставропольская, 149",
+            phone: "+7 (861) 219-95-11",
+            site: "https://kubsu.ru",
+            tags: ["Классический", "Бюджет", "Общежитие"]
+        },
+        {
+            id: 2,
+            emoji: "⚙️",
+            name: "Кубанский государственный технологический университет",
+            shortName: "КубГТУ",
+            city: "Краснодар",
+            desc: "Ведущий технический университет Краснодарского края. Готовит инженеров, технологов и специалистов для промышленности, строительства и IT.",
+            score: "от 140 баллов",
+            price: "от 110 000 ₽/год",
+            budget: "Есть",
+            dorm: "Есть",
+            directions: ["Информатика и ВТ", "Строительство", "Пищевые технологии", "Нефтегазовое дело", "Химические технологии", "Архитектура"],
+            address: "г. Краснодар, ул. Московская, 2",
+            phone: "+7 (861) 255-84-01",
+            site: "https://kubstu.ru",
+            tags: ["Технический", "Бюджет", "IT"]
+        },
+        {
+            id: 3,
+            emoji: "🌾",
+            name: "Кубанский государственный аграрный университет",
+            shortName: "КубГАУ",
+            city: "Краснодар",
+            desc: "Крупнейший аграрный университет России. Готовит специалистов для сельского хозяйства, ветеринарии, агробизнеса и природообустройства.",
+            score: "от 130 баллов",
+            price: "от 105 000 ₽/год",
+            budget: "Есть",
+            dorm: "Есть",
+            directions: ["Агрономия", "Ветеринария", "Зоотехния", "Экономика АПК", "Лесное дело", "Агроинженерия"],
+            address: "г. Краснодар, ул. Калинина, 13",
+            phone: "+7 (861) 221-58-85",
+            site: "https://kubsau.ru",
+            tags: ["Аграрный", "Бюджет", "Общежитие"]
+        },
+        {
+            id: 4,
+            emoji: "🏥",
+            name: "Кубанский государственный медицинский университет",
+            shortName: "КубГМУ",
+            city: "Краснодар",
+            desc: "Один из крупнейших медицинских вузов Юга России. Готовит врачей, стоматологов, фармацевтов и специалистов в области здравоохранения.",
+            score: "от 170 баллов",
+            price: "от 200 000 ₽/год",
+            budget: "Есть",
+            dorm: "Есть",
+            directions: ["Лечебное дело", "Педиатрия", "Стоматология", "Фармация", "Сестринское дело", "Медицинская биохимия"],
+            address: "г. Краснодар, ул. Седина, 4",
+            phone: "+7 (861) 268-47-32",
+            site: "https://ksma.ru",
+            tags: ["Медицина", "Бюджет", "Высокий балл"]
+        },
+        {
+            id: 5,
+            emoji: "🎨",
+            name: "Краснодарский государственный институт культуры",
+            shortName: "КГИК",
+            city: "Краснодар",
+            desc: "Ведущий вуз в области культуры и искусства на Юге России. Готовит специалистов для работы в сфере культуры, искусства и социально-культурной деятельности.",
+            score: "от 120 баллов",
+            price: "от 95 000 ₽/год",
+            budget: "Есть",
+            dorm: "Есть",
+            directions: ["Режиссура", "Хореография", "Музыкальное искусство", "Библиотековедение", "Социально-культурная деятельность"],
+            address: "г. Краснодар, ул. им. 40-летия Победы, 33",
+            phone: "+7 (861) 252-96-44",
+            site: "https://kgik.ru",
+            tags: ["Культура", "Искусство", "Творчество"]
+        },
+        {
+            id: 6,
+            emoji: "🌊",
+            name: "Сочинский государственный университет",
+            shortName: "СГУ",
+            city: "Сочи",
+            desc: "Университет в курортной столице России. Специализируется на туризме, гостиничном деле, рекреации и спорте. Уникальная возможность учиться у Черного моря.",
+            score: "от 125 баллов",
+            price: "от 115 000 ₽/год",
+            budget: "Есть",
+            dorm: "Есть",
+            directions: ["Туризм", "Гостиничное дело", "Физическая культура", "Экология", "Менеджмент", "Рекреация и туризм"],
+            address: "г. Сочи, ул. Советская, 26а",
+            phone: "+7 (862) 264-02-64",
+            site: "https://sutr.ru",
+            tags: ["Туризм", "Спорт", "Сочи"]
+        },
+        {
+            id: 7,
+            emoji: "⚓",
+            name: "Государственный морской университет им. адмирала Ушакова",
+            shortName: "МГА Ушакова",
+            city: "Новороссийск",
+            desc: "Крупнейший морской университет Юга России. Готовит специалистов для морского флота, портовой деятельности и судоходства.",
+            score: "от 145 баллов",
+            price: "от 130 000 ₽/год",
+            budget: "Есть",
+            dorm: "Есть",
+            directions: ["Судовождение", "Эксплуатация судовых механизмов", "Логистика", "Морское право", "Гидрография"],
+            address: "г. Новороссийск, пр. Ленина, 93",
+            phone: "+7 (8617) 64-59-85",
+            site: "https://nsma.ru",
+            tags: ["Морское дело", "Флот", "Новороссийск"]
+        },
+        {
+            id: 8,
+            emoji: "🎓",
+            name: "Армавирский государственный педагогический университет",
+            shortName: "АГПУ",
+            city: "Армавир",
+            desc: "Педагогический университет с богатой историей. Готовит учителей и педагогов для школ и образовательных учреждений Краснодарского края.",
+            score: "от 115 баллов",
+            price: "от 90 000 ₽/год",
+            budget: "Есть",
+            dorm: "Есть",
+            directions: ["Педагогическое образование", "Психология", "История", "Русский язык", "Математика", "Физическая культура"],
+            address: "г. Армавир, ул. Розы Люксембург, 159",
+            phone: "+7 (86137) 3-43-33",
+            site: "https://agpu.net",
+            tags: ["Педагогика", "Образование", "Армавир"]
+        }
+    ];
+
+    let activeFilter = 'all';
+
+    // ОТРИСОВКА КАРТОЧЕК
+    function renderCards(data) {
+        const grid = document.getElementById('universitiesGrid');
+        const noResults = document.getElementById('noResults');
+
+        if (data.length === 0) {
+            grid.innerHTML = '';
+            noResults.style.display = 'block';
+            return;
+        }
+
+        noResults.style.display = 'none';
+        grid.innerHTML = data.map(uni => `
+            <div class="uni-card" onclick="openModal(${uni.id})">
+                <div class="card-image" style="background: linear-gradient(135deg, #eff6ff, #dbeafe);">
+                    ${uni.emoji}
+                </div>
+                <div class="card-body">
+                    <span class="card-city">📍 ${uni.city}</span>
+                    <div class="card-title">${uni.name}</div>
+                    <div class="card-desc">${uni.desc.substring(0, 100)}...</div>
+                    <div class="card-tags">
+                        ${uni.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-budget">💰 ${uni.price}</span>
+                        <button class="card-btn">Подробнее →</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // ФИЛЬТРАЦИЯ
+    function filterUniversities() {
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        let filtered = universities;
+
+        if (activeFilter !== 'all') {
+            filtered = filtered.filter(u => u.city === activeFilter);
+        }
+
+        if (query) {
+            filtered = filtered.filter(u =>
+                u.name.toLowerCase().includes(query) ||
+                u.shortName.toLowerCase().includes(query) ||
+                u.city.toLowerCase().includes(query) ||
+                u.directions.some(d => d.toLowerCase().includes(query))
+            );
+        }
+
+        renderCards(filtered);
+    }
+
+    function setFilter(city, btn) {
+        activeFilter = city;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterUniversities();
+    }
+
+    // МОДАЛЬНОЕ ОКНО
+    function openModal(id) {
+        const uni = universities.find(u => u.id === id);
+        if (!uni) return;
+
+        document.getElementById('modalEmoji').textContent = uni.emoji;
+        document.getElementById('modalTitle').textContent = uni.name;
+        document.getElementById('modalCity').textContent = '📍 ' + uni.city;
+        document.getElementById('modalDesc').textContent = uni.desc;
+        document.getElementById('modalScore').textContent = uni.score;
+        document.getElementById('modalPrice').textContent = uni.price;
+        document.getElementById('modalBudget').textContent = uni.budget;
+        document.getElementById('modalDorm').textContent = uni.dorm;
+        document.getElementById('modalAddress').textContent = uni.address;
+        document.getElementById('modalPhone').textContent = uni.phone;
+        document.getElementById('modalSiteLink').href = uni.site;
+
+        document.getElementById('modalDirections').innerHTML =
+            uni.directions.map(d => `<span class="direction-tag">${d}</span>`).join('');
+
+        document.getElementById('modalOverlay').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModalBtn() {
+        document.getElementById('modalOverlay').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    function closeModal(e) {
+        if (e.target === document.getElementById('modalOverlay')) {
+            closeModalBtn();
+        }
+    }
+
+    // ПЕРВОНАЧАЛЬНАЯ ЗАГРУЗКА
+    renderCards(universities);
+</script>
+
+</body>
+</html>
